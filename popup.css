@@ -1,0 +1,57 @@
+body{width:390px;max-height:598px;overflow:auto;font-size:13px}
+header,.row,nav,#options{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:12px 15px;background:var(--paper);border-bottom:1px solid var(--line)}
+h1,button,#options label{display:flex;align-items:center;gap:6px}
+h1{font-size:17px;letter-spacing:-.5px;margin:0 auto 0 0}
+select{font-size:12px;cursor:pointer}
+select,#options select{padding:5px 4px}
+button{justify-content:center;min-height:34px;padding:5px 9px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;flex:none}
+header button{color:var(--accent);background:var(--tint);border:0}
+main{padding:13px 16px 0}
+.metadata,.meta,footer{color:var(--soft);font-size:12px}
+#ncode,#number,#chapters b{color:var(--accent);font-weight:700;letter-spacing:.3px}
+#ncode{text-transform:uppercase}
+progress{width:100%;display:block;margin:5px 0 0;height:5px;accent-color:var(--accent);border:0}
+progress::-webkit-progress-bar{background:var(--line);border-radius:4px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:4px}
+h2,h3{margin:0;overflow-wrap:anywhere}
+h2{margin:9px 0 5px;font-size:16px;line-height:1.35;max-height:44px;overflow:auto}
+h3{font-size:13px;font-weight:550}
+#number,#exists{white-space:nowrap;font-size:12px}
+#episode{justify-content:flex-start}
+#chapterTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#exists{color:var(--good);font-weight:600;margin-left:auto}
+.paper,#chapters{margin:12px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.meta{padding:8px 12px;border-bottom:1px solid var(--line)}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;margin:0;padding:10px 12px;height:100px;outline-offset:-3px;font:15px/1.63 "Yu Mincho","Hiragino Mincho ProN",Georgia,serif}
+#options{padding:10px 0;flex-wrap:wrap}
+#options label{font-size:12px;cursor:pointer}
+#options input{margin:0;accent-color:var(--accent);width:15px;height:15px}
+.buttons button{min-height:39px;flex:auto}
+#copySave{flex-grow:2}
+.status{min-height:19px;font-size:12px;margin:10px 0}
+.status[data-level=error]{font-weight:600}
+nav{justify-content:center;flex-wrap:wrap}
+nav button{flex:1}
+nav #refresh{flex:none}
+#previous:not([hidden]) + #refresh span{display:none}
+#chapters{max-height:288px;overflow:auto;padding:0;list-style:none}
+#chapters button{justify-content:flex-start;gap:10px;width:100%;border:0;border-radius:0;padding:8px 12px;text-align:left;font-weight:500;overflow-wrap:anywhere;outline-offset:-3px}
+#chapters b{min-width:28px;font-variant-numeric:tabular-nums}
+#chapters li + li{border-top:1px solid var(--line)}
+#indexHeading{margin-top:12px}
+footer{text-align:center;padding:10px 8px 12px;font-size:11.5px}
+
+.next-copy{flex:1 0 100%;justify-content:center}
+
+#autoPanel{margin:10px 0 0;padding:7px 9px 6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:12px}
+#autoPanel .row{flex-wrap:wrap;gap:5px}
+#autoPanel strong{color:var(--accent);margin-right:auto}
+#autoPanel label{display:flex;gap:4px;align-items:center;font-weight:500;cursor:pointer}
+#autoPanel input{margin:0;accent-color:var(--accent)}
+#autoPanel button{min-height:27px;padding:3px 7px}
+#autoToggle{background:var(--tint);color:var(--accent);border-color:transparent}
+#autoFeedback{margin:3px 0 0;line-height:1.35;color:var(--soft);font-size:11.5px}
+#autoFeedback[data-level=error]{color:var(--bad)}
+#autoPanel + .status{margin:6px 0}

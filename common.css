@@ -1,0 +1,11 @@
+:root{color-scheme:light;--bg:#f5f2ed;--paper:#fffdfa;--ink:#201d26;--soft:#575265;--line:#ded9e2;--accent:#5634ac;--on:#fff;--tint:#eee7fd;--bad:#a12537;--good:#196641;--focus:#8549d5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17151e;--paper:#211e2c;--ink:#f6f0fe;--soft:#c8bfd4;--line:#484153;--accent:#bd9af9;--on:#27183f;--tint:#34284a;--bad:#ff9ba6;--good:#80d4ad;--focus:#e2b7ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17151e;--paper:#211e2c;--ink:#f6f0fe;--soft:#c8bfd4;--line:#484153;--accent:#bd9af9;--on:#27183f;--tint:#34284a;--bad:#ff9ba6;--good:#80d4ad;--focus:#e2b7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI","Yu Gothic",sans-serif}
+h1,h2,h3,p{margin-top:0}a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:.52rem .8rem;cursor:pointer;font-weight:650;min-height:40px}
+button:hover:not(:disabled){background:var(--tint)}button:disabled{cursor:not-allowed;opacity:.55}
+button.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}button.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.08)}
+button.danger{color:var(--bad)}input:not([type=checkbox]),select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.52rem .65rem;min-width:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}label{font-weight:600}p{overflow-wrap:anywhere}.muted{color:var(--soft)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+[hidden]{display:none!important}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.status{color:var(--soft);margin:0}.status[data-level=error]{color:var(--bad)}.status[data-level=ok]{color:var(--good)}

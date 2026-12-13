@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novel Copier</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="icons/icon48.png" width="34" height="34" alt="">Novel Copier</h1>
+    <select id="theme" aria-label="Giao diện" title="Giao diện">
+      <option value="system">Hệ thống</option>
+      <option value="light">Sáng</option>
+      <option value="dark">Tối</option>
+    </select>
+    <button id="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m5-16v16m5-15 5 14"/></svg>Thư viện</button>
+  </header>
+  <main id="main" aria-busy="true">
+    <section id="story" hidden>
+      <div class="row metadata">
+        <span id="ncode"></span><span id="saved"></span>
+      </div>
+      <progress id="progress" aria-label="Tiến độ lưu truyện" hidden></progress>
+      <h2 id="novelTitle" lang="ja"></h2>
+      <div class="row" id="episode">
+        <span id="number"></span>
+        <h3 id="chapterTitle" lang="ja"></h3>
+        <span id="exists" hidden>Đã lưu</span>
+      </div>
+    </section>
+    <section id="chapter" hidden aria-label="Thao tác với chương">
+      <div class="paper">
+        <div class="row meta">
+          <strong id="previewLabel">Xem trước</strong><span id="length"></span>
+        </div>
+        <pre id="preview" tabindex="0" lang="ja" aria-labelledby="previewLabel"></pre>
+      </div>
+      <div id="options">
+        <label><input type="checkbox" id="includePreface">Lời mở đầu</label>
+        <label><input type="checkbox" id="includeAfterword">Lời kết</label>
+        <label>Furigana<select id="furigana"><option value="remove">Bỏ</option><option value="keep">Giữ</option></select></label>
+      </div>
+      <div class="row buttons">
+        <button id="copySave" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM9 10l2 2 4-5"/></svg>Sao chép &amp; lưu</button>
+        <button id="copy">Sao chép</button>
+        <button id="save">Lưu</button>
+      </div>
+    </section>
+    <section id="index" hidden>
+      <h3 id="indexHeading"></h3>
+      <ol id="chapters" aria-labelledby="indexHeading"></ol>
+    </section>
+    <section id="autoPanel" hidden aria-label="Tự lưu khi đọc">
+      <div class="row">
+        <strong id="autoSummary">Tự lưu khi đọc</strong>
+        <label title="Chỉ chép các chương mới lưu; nội dung clipboard sẽ bị thay thế.">
+          <input id="autoClipboard" type="checkbox">Chép clipboard
+        </label>
+        <button type="button" id="autoToggle">Bật</button>
+        <button type="button" id="autoStop" hidden>Tắt</button>
+      </div>
+      <p id="autoFeedback" role="status" aria-live="polite"></p>
+    </section>
+    <section id="rangePanel" hidden aria-label="Lưu đến tập cuối">
+      <div class="row buttons">
+        <button type="button" id="rangeStart" class="primary">Lưu từ tập này đến hết</button>
+        <button type="button" id="rangeStop" hidden>Dừng</button>
+        <button type="button" id="rangeZip" hidden>Mở phần xuất ZIP</button>
+      </div>
+      <p id="rangeFeedback" role="status" aria-live="polite"></p>
+      <small>Chỉ dùng khi trang nguồn cho phép tự động tải nội dung.</small>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Đang đọc trang…</p>
+    <nav aria-label="Điều hướng chương">
+      <button id="previous" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Chương trước</button>
+      <button id="refresh" title="Đọc lại trang" aria-label="Đọc lại trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 7m2-14v7h-7"/></svg><span>Đọc lại</span></button>
+      <button id="next" hidden>Chương sau<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button id="nextCopy" type="button" class="primary next-copy" hidden>Tập tiếp theo + sao chép</button>
+    </nav>
+  </main>
+  <footer>Chỉ lưu và sao chép nội dung bạn được phép sử dụng.</footer>
+</body>
+</html>

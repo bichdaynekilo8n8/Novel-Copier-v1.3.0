@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thư viện · Novel Copier</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="library.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến thư viện</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><img src="icons/icon48.png" width="42" height="42" alt=""><div><strong>Novel Copier</strong><span>Thư viện Syosetu cá nhân</span></div></div>
+      <div class="actions">
+        <label for="theme" class="sr">Giao diện</label>
+        <select id="theme" aria-label="Giao diện"><option value="system">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+        <button id="backup" type="button">Sao lưu JSON</button>
+        <button id="restore" type="button">Khôi phục</button>
+        <input id="restore-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="intro"><p class="eyebrow">DỮ LIỆU CỤC BỘ</p><h1>Thư viện truyện</h1><p class="muted">Lưu, sắp xếp và đọc lại nội dung bạn có quyền sử dụng. Không gửi dữ liệu ra ngoài.</p></header>
+    <div id="status" class="notice status" role="status" aria-live="polite"></div>
+    <div class="layout">
+      <aside class="panel books" aria-labelledby="books-title">
+        <div class="panel-head"><h2 id="books-title">Bộ truyện</h2><span id="book-count" class="count"></span></div>
+        <label for="book-search" class="sr">Tìm truyện</label>
+        <input id="book-search" type="search" placeholder="Tìm tên truyện hoặc Ncode">
+        <ul id="book-list" class="book-list"></ul>
+      </aside>
+      <section class="panel content" aria-labelledby="selected-title">
+        <div id="empty" class="empty"><img src="icons/icon48.png" width="48" height="48" alt=""><h2>Chưa chọn truyện</h2><p>Mở một chương trên Syosetu, bấm biểu tượng Novel Copier và chọn lưu.</p></div>
+        <div id="selected" hidden>
+          <div class="book-head"><div><p id="code" class="eyebrow"></p><h2 id="selected-title"></h2><p id="progress" class="muted"></p><progress id="progress-bar" hidden aria-label="Tiến độ lưu chương"></progress></div><div class="actions"><button id="rename-book" type="button">Đổi tên</button><button id="delete-book" class="danger" type="button">Xóa truyện</button></div></div>
+          <div class="toolbar">
+            <label for="chapter-search" class="sr">Tìm chương</label>
+            <input id="chapter-search" type="search" placeholder="Tìm tên hoặc số chương">
+            <div class="actions exports">
+              <div class="actions">
+                <label for="format" class="sr">Định dạng xuất</label>
+                <select id="format"><option value="txt">TXT</option><option value="md">Markdown</option><option value="html">HTML</option></select>
+                <button id="export-book" type="button" class="primary" disabled>Xuất cả truyện</button>
+              </div>
+              <button id="export-zip" type="button" title="Tải tất cả chương đã lưu của truyện này, mỗi chương một tệp Markdown" disabled>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+                </svg>
+                ZIP từng chương .md
+              </button>
+            </div>
+          </div>
+          <ul id="chapters" class="chapters"></ul>
+          <button id="more" type="button" hidden>Xem thêm chương</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <h2 id="editor-title"></h2>
+      <div id="chapter-fields" class="form-grid">
+        <label for="edit-title">Tên chương</label><input id="edit-title" name="edit-title" required maxlength="300" autocomplete="off">
+        <label for="edit-preface">Lời mở đầu</label><textarea id="edit-preface" rows="3"></textarea>
+        <label for="edit-body">Nội dung chương</label><textarea id="edit-body" rows="12" required></textarea>
+        <label for="edit-afterword">Lời kết</label><textarea id="edit-afterword" rows="3"></textarea>
+      </div>
+      <div id="book-fields" class="form-grid" hidden><label for="edit-book">Tên bộ truyện</label><input id="edit-book" name="edit-book" maxlength="300" autocomplete="off"></div>
+      <p id="editor-status" class="status" role="status"></p>
+      <div class="actions dialog-actions"><button id="cancel-edit" type="button">Đóng</button><button id="apply-edit" class="primary" type="submit">Lưu thay đổi</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
